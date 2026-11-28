@@ -1,3 +1,7 @@
+.claude/
+.claude-flow/
+.agents/
+.mcp.json
 # Ruflo local secrets and runtime data
 .env
 .env.local
