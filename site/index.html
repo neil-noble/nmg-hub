@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMG Site Tools</title>
+<meta name="description" content="Crown Prince Operations: every NMG site tool in one place.">
+<meta name="theme-color" content="#083045">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #083045;
+    --navy-2: #0F3D56;
+    --gold: #B19045;
+    --gold-2: #C1A66A;
+    --gold-3: #D8C7A2;
+    --ground: #F3F5F6;
+    --surface: #FFFFFF;
+    --line: #D4DCE0;
+    --ink: #083045;
+    --ink-2: #4A6372;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --r: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 16px/1.5 "Lexend", system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top bar */
+  .bar {
+    background: var(--navy);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-in {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 44px 32px 112px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .bar h1 {
+    margin: 0 0 8px;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  .bar .sub { margin: 0; color: var(--gold-3); font-size: 17px; font-weight: 300; }
+  .bar time { color: #B9C7CF; font-size: 14px; font-weight: 300; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* faint contour lines, like a pit plan, behind the heading */
+  .bar svg.contours { position: absolute; right: -40px; top: -30px; width: 720px; height: auto; opacity: .09; stroke: var(--gold-3); fill: none; stroke-width: 1.2; }
+  /* the logo's strata, laid along the bottom edge of the bar */
+  .strata { position: absolute; inset: auto 0 0 0; height: 6px; display: flex; }
+  .strata i { flex: 1; }
+  .strata i:nth-child(1) { background: var(--gold); flex: 5; }
+  .strata i:nth-child(2) { background: var(--gold-2); flex: 3; }
+  .strata i:nth-child(3) { background: var(--gold-3); flex: 2; }
+
+  /* Grid */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 48px;
+    margin-top: -72px;
+    position: relative;
+    z-index: 2;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "ert visit hs"
+      "mobc logo hyg"
+      "smob fuel doc";
+    gap: 24px;
+  }
+
+  .tile {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    column-gap: 16px;
+    padding: 24px 52px 28px 24px;
+    min-height: 156px;
+    min-width: 0;
+    box-shadow: 0 1px 2px rgba(8, 48, 69, .06);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .tile::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0 50%, var(--gold-2) 50% 80%, var(--gold-3) 80%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s var(--ease);
+  }
+  .tile:hover { border-color: var(--navy); box-shadow: 0 10px 28px -16px rgba(8, 48, 69, .45); transform: translateY(-2px); }
+  .tile:hover::after { transform: scaleX(1); }
+  .tile:active { transform: translateY(0); }
+  .tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .ico {
+    grid-row: 1 / span 3;
+    width: 44px; height: 44px;
+    border-radius: var(--r);
+    background: #E9EEF1;
+    display: grid; place-items: center;
+    color: var(--navy);
+    transition: background .2s var(--ease), color .2s var(--ease);
+  }
+  .tile:hover .ico { background: var(--navy); color: var(--gold-3); }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .tile h2 { margin: 2px 0 6px; font-size: 19px; line-height: 1.25; font-weight: 500; }
+  .tile p { margin: 0; color: var(--ink-2); font-size: 15px; font-weight: 300; line-height: 1.45; max-width: 34ch; }
+  .meta { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; background: #F4EEDF; color: #6E5A26; font-weight: 400; }
+  .tag svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .go { position: absolute; top: 22px; right: 20px; width: 18px; height: 18px; color: #A9B7BF; transition: color .2s var(--ease), transform .2s var(--ease); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile:hover .go { color: var(--navy); transform: translate(2px, -2px); }
+
+  /* Centre plate: the NMG mark */
+  .plate {
+    grid-area: logo;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 22px 28px 26px;
+    text-align: center;
+    background: var(--navy);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 18px 40px -24px rgba(8, 48, 69, .7);
+  }
+  .plate img { width: 100%; max-width: 260px; height: auto; position: relative; }
+  .plate p { margin: 0; font-size: 14px; font-weight: 300; color: #B9C7CF; position: relative; }
+  .plate .strata { height: 5px; }
+
+  footer {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-2);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* One orchestrated entrance: tiles settle around the mark */
+  @media (prefers-reduced-motion: no-preference) {
+    .plate { animation: rise .6s var(--ease) both; }
+    .tile { animation: rise .55s var(--ease) both; animation-delay: calc(120ms + var(--i) * 45ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .tile::after, .ico, .go { transition: none; }
+    .tile:hover { transform: none; }
+  }
+
+  /* Tablet: mark on top, two columns */
+  @media (max-width: 980px) {
+    .bar-in { padding: 36px 24px 96px; }
+    .bar h1 { font-size: 30px; }
+    main { padding: 0 24px 40px; margin-top: -56px; }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "logo logo"
+        "ert visit"
+        "hs mobc"
+        "hyg smob"
+        "fuel doc";
+      gap: 16px;
+    }
+    .plate { flex-direction: row; gap: 28px; padding: 24px 28px 28px; }
+    .plate img { max-width: 220px; }
+    .plate p { text-align: left; max-width: 22ch; }
+  }
+
+  /* Phone: compact rows for one-handed use on site */
+  @media (max-width: 640px) {
+    .bar-in { padding: 24px 16px 72px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .bar h1 { font-size: 24px; margin-bottom: 4px; }
+    .bar .sub { font-size: 15px; }
+    .bar time { font-size: 13px; }
+    .bar svg.contours { width: 480px; right: -160px; }
+    main { padding: 0 16px 32px; margin-top: -48px; }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "hyg" "smob" "fuel" "doc";
+      gap: 10px;
+    }
+    .plate { flex-direction: column; gap: 10px; padding: 20px 16px 24px; }
+    .plate img { max-width: 190px; }
+    .plate p { text-align: center; max-width: none; }
+    .tile { min-height: 0; padding: 16px 44px 18px 16px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+    .ico { width: 40px; height: 40px; }
+    .go { top: 18px; right: 14px; }
+    .tile h2 { font-size: 17px; margin-bottom: 2px; }
+    .tile p { font-size: 14px; }
+    .meta { margin-top: 10px; }
+    footer { padding: 0 16px 24px; flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <svg class="contours" viewBox="0 0 720 360" aria-hidden="true">
+    <path d="M60 300c40-90 150-150 290-160s250 40 310 120"/>
+    <path d="M110 300c40-70 130-115 245-122s205 32 255 96"/>
+    <path d="M160 300c35-52 110-84 200-88s160 24 200 72"/>
+    <path d="M210 300c30-36 85-58 150-60s118 16 150 50"/>
+    <path d="M262 300c22-22 58-36 100-37s76 10 98 30"/>
+    <path d="M10 300C60 180 200 96 360 86s300 60 350 170"/>
+    <path d="M-40 300C20 150 190 44 365 34s340 80 400 200"/>
+  </svg>
+  <div class="bar-in">
+    <div>
+      <h1>Crown Prince Operations</h1>
+      <p class="sub">Every NMG site system in one place.</p>
+    </div>
+    <time id="today"></time>
+  </div>
+  <div class="strata" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <nav class="grid" aria-label="NMG site tools">
+
+    <div class="plate">
+      <img src="assets/nmg-logo-reversed.png" alt="New Murchison Gold Limited" width="1000" height="500">
+      <p>Choose a tool to open it in a new tab.</p>
+      <div class="strata" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+
+    <a class="tile" style="grid-area:ert;--i:0" href="https://www.emergencyservicesaustralia.com.au/nmgcpoert" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span>
+      <h2>Emergency Response Dashboard</h2>
+      <p>Today's ERT roster and who is qualified on each shift.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:visit;--i:1" href="https://www.emergencyservicesaustralia.com.au/nmg-visitor-induction" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M10 3.5h4v2.5h-4z"/><circle cx="12" cy="11" r="2.3"/><path d="M8.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8"/></svg></span>
+      <h2>Site Visitor Induction</h2>
+      <p>Complete your induction before you arrive on site.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:hs;--i:2" href="https://www.emergencyservicesaustralia.com.au/nmg-ohs" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 17.5h17"/><path d="M5 17.5V15a7 7 0 0 1 14 0v2.5"/><path d="M10 8.3V6h4v2.3"/><path d="M12 8v4"/></svg></span>
+      <h2>Health &amp; Safety Dashboard</h2>
+      <p>Incidents, injury frequency rates and exposure hours.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:mobc;--i:3" href="https://www.emergencyservicesaustralia.com.au/nmgmobs" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg></span>
+      <h2>Mobilisation Compliance Dashboard</h2>
+      <p>Workers booked to travel and the clearances they still need.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:hyg;--i:4" href="https://www.emergencyservicesaustralia.com.au/nmghygieneplanner" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 9h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3.5 13h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3.5 17h7"/></svg></span>
+      <h2>Hygiene Planner</h2>
+      <p>The occupational hygiene monitoring schedule. Tick off samples as they're done.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:smob;--i:5" href="https://www.sitemobilisation.com.au" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.2"/><path d="M3.8 19.5c.8-3.2 3.3-5 6.2-5s5.4 1.8 6.2 5"/><path d="M18.5 8v6M15.5 11h6"/></svg></span>
+      <h2>Site Mobilisation Interface</h2>
+      <p>Contractors register their people and submit documents before mobilising.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:fuel;--i:6" href="https://www.emergencyservicesaustralia.com.au/nmgcpofuel" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 20.5V5.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3.5 20.5h13"/><path d="M7.5 7h5v3.5h-5z"/><path d="M15 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 0 3 0V8.5L18.5 6"/></svg></span>
+      <h2>Fuel Dashboard</h2>
+      <p>Diesel stock, deliveries and usage at Crown Prince.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:doc;--i:7" href="https://www.emergencyservicesaustralia.com.au/nmgdocumentcontrol" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10l-5-5Z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span>
+      <h2>Document Control Interface</h2>
+      <p>Controlled documents, their current revisions and review dates.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+  </nav>
+</main>
+
+<footer>
+  <span>New Murchison Gold Limited, Crown Prince Operations</span>
+  <span>Bookmark this page to reach every tool from one address.</span>
+</footer>
+
+<script>
+  (function () {
+    var el = document.getElementById("today");
+    try {
+      el.textContent = new Intl.DateTimeFormat("en-AU", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Perth"
+      }).format(new Date());
+    } catch (e) { el.hidden = true; }
+  })();
+</script>
+</body>
+</html>

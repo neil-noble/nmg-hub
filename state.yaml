@@ -1,0 +1,32 @@
+project: NMG Hub
+created: 2026-11-28
+goal: one-stop launcher page for NMG Crown Prince site tools so office staff + site workers don't need to remember 8 URLs
+brief_source: C:\Users\nn171\Downloads\Interface.pptx (1 slide; 3x3 grid, NMG logo centre, 8 boxes around it; tile positions kept exactly)
+brief_style: very modern, corporate professional, befitting a top-tier gold miner
+audience: office staff (laptops) + site workers (phones)
+phase: built locally, awaiting Neil review; NOT deployed
+site: site/index.html (static, no build step) + site/assets/
+design:
+  palette_from_logo: {navy: "#083045", gold: "#B19045", gold_2: "#C1A66A", gold_3: "#D8C7A2"}
+  font: Lexend (Google Fonts) 300/400/500/600
+  layout: navy header band (contour lines) with grid overlapping it; centre plate = navy panel + reversed logo + gold strata bar
+  responsive: 3 cols >980px; 2 cols + logo row on top <=980; single column <=640
+  links: target=_blank rel=noopener (works inside a Wix iframe too)
+assets:
+  nmg-logo.png: cropped/resized from C:\claude\NMG EPR\templates\NMG logo.png (2000x1414 original)
+  nmg-logo-reversed.png: navy pixels -> white, for the navy plate
+  favicon.png / apple-touch-icon.png: emblem only
+tiles:  # grid position: url (all 200 on 2026-11-28)
+  ert (top-left): https://www.emergencyservicesaustralia.com.au/nmgcpoert
+  visit (top-centre): https://www.emergencyservicesaustralia.com.au/nmg-visitor-induction
+  hs (top-right): https://www.emergencyservicesaustralia.com.au/nmg-ohs
+  mobc (mid-left): https://www.emergencyservicesaustralia.com.au/nmgmobs
+  hyg (mid-right): https://www.emergencyservicesaustralia.com.au/nmghygieneplanner
+  smob (bottom-left): https://www.sitemobilisation.com.au   # still a test site (dev mode) per NMG Mobilisation project
+  fuel (bottom-centre): https://www.emergencyservicesaustralia.com.au/nmgcpofuel
+  doc (bottom-right): https://www.emergencyservicesaustralia.com.au/nmgdocumentcontrol   # tagged "Team password"
+verified_2026-11-28: headless Edge screenshots at 1440 / 900 / 390 (390 via iframe wrapper; Edge headless won't size a window that narrow)
+open:
+  - Neil to review look + tile descriptions
+  - hosting decision: GitHub Pages repo (e.g. neil-noble/nmg-hub) + optional Wix page embed, like the other dashboards
+  - Site Mobilisation tile points at a test site; label it or hold until go-live?
