@@ -5,13 +5,13 @@ brief_source: C:\Users\nn171\Downloads\Interface.pptx (1 slide; 3x3 grid, NMG lo
 title: Garden Gully Operations (changed from Crown Prince Operations 2026-11-28 at Neil request)
 brief_style: very modern, corporate professional, befitting a top-tier gold miner
 audience: office staff (laptops) + site workers (phones)
-phase: built locally, awaiting Neil review; NOT deployed
-site: site/index.html (static, no build step) + site/assets/
+phase: LIVE on GitHub Pages 2026-11-28; Wix page /nmghub = manual editor step for Neil (pending)
+site: docs/index.html (static, no build step) + site/assets/
 design:
   palette_from_logo: {navy: "#083045", gold: "#B19045", gold_2: "#C1A66A", gold_3: "#D8C7A2"}
   font: Lexend (Google Fonts) 300/400/500/600
   layout: navy header band (contour lines) with grid overlapping it; centre plate = navy panel + reversed logo + gold strata bar
-  responsive: 3 cols >980px; 2 cols + logo row on top <=980; single column <=640
+  responsive: 3 cols >960px (so the 980px Wix phone frame keeps the 3x3); 2 cols + logo row on top <=960; single column <=640
   links: target=_blank rel=noopener (works inside a Wix iframe too)
 assets:
   nmg-logo.png: cropped/resized from C:\claude\NMG EPR\templates\NMG logo.png (2000x1414 original)
@@ -29,5 +29,11 @@ tiles:  # grid position: url (all 200 on 2026-11-28)
 verified_2026-11-28: headless Edge screenshots at 1440 / 900 / 390 (390 via iframe wrapper; Edge headless won't size a window that narrow)
 open:
   - Neil to review look + tile descriptions
-  - hosting decision: GitHub Pages repo (e.g. neil-noble/nmg-hub) + optional Wix page embed, like the other dashboards
+  - verify /nmghub once Neil has added it (inside the embed, links open new tabs)
   - Site Mobilisation tile points at a test site; label it or hold until go-live?
+hosting:
+  repo: neil-noble/nmg-hub (PUBLIC; Pages from master:/docs; .claude/.claude-flow/.agents untracked via .gitignore)
+  pages_url: https://neil-noble.github.io/nmg-hub/
+  verified_2026-11-28: live md5 == local docs/index.html; screenshot at 980px = 3x3 grid, ~1090px tall
+  wix_page: https://www.emergencyservicesaustralia.com.au/nmghub  # Neil adds by hand: Embed a site -> pages_url, full width, height ~1100
+  wix_cache: structural changes may need re-save of embed URL + republish (see NMG Fuel memory)
