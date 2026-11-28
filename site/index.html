@@ -88,6 +88,7 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr);
     grid-template-areas:
       "ert visit hs"
       "mobc logo hyg"
@@ -165,7 +166,7 @@
     overflow: hidden;
     box-shadow: 0 18px 40px -24px rgba(8, 48, 69, .7);
   }
-  .plate img { width: 100%; max-width: 260px; height: auto; position: relative; }
+  .plate img { width: 100%; max-width: 230px; height: auto; position: relative; }
   .plate p { margin: 0; font-size: 14px; font-weight: 300; color: #B9C7CF; position: relative; }
   .plate .strata { height: 5px; }
 
@@ -201,6 +202,7 @@
     main { padding: 0 24px 40px; margin-top: -56px; }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto repeat(4, 1fr);
       grid-template-areas:
         "logo logo"
         "ert visit"
@@ -224,6 +226,7 @@
     main { padding: 0 16px 32px; margin-top: -48px; }
     .grid {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto repeat(8, 1fr);
       grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "hyg" "smob" "fuel" "doc";
       gap: 10px;
     }
