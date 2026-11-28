@@ -2,6 +2,7 @@ project: NMG Hub
 created: 2026-11-28
 goal: one-stop launcher page for NMG Crown Prince site tools so office staff + site workers don't need to remember 8 URLs
 brief_source: C:\Users\nn171\Downloads\Interface.pptx (1 slide; 3x3 grid, NMG logo centre, 8 boxes around it; tile positions kept exactly)
+title: Garden Gully Operations (changed from Crown Prince Operations 2026-11-28 at Neil request)
 brief_style: very modern, corporate professional, befitting a top-tier gold miner
 audience: office staff (laptops) + site workers (phones)
 phase: built locally, awaiting Neil review; NOT deployed
