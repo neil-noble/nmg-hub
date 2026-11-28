@@ -12,67 +12,64 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Layout: everything sits on one navy stage; tiles are frosted glass over soft gold and sea-glass glows,
+     in the logo's 3x3 arrangement. Edges of the page stay pure navy so the Wix page around the frame matches. */
   :root {
     --navy: #083045;
-    --navy-2: #0F3D56;
     --gold: #B19045;
     --gold-2: #C1A66A;
     --gold-3: #D8C7A2;
-    --ground: #F3F5F6;
-    --surface: #FFFFFF;
-    --line: #D4DCE0;
-    --ink: #083045;
-    --ink-2: #4A6372;
+    --sea: #55848A;
+    --ink: #FFFFFF;
+    --ink-2: #C3D2D9;
+    --glass: rgba(255, 255, 255, .09);
+    --glass-hi: rgba(255, 255, 255, .15);
+    --edge: rgba(255, 255, 255, .16);
+    --edge-hi: rgba(216, 199, 162, .55);
+    --blur: blur(18px) saturate(150%);
     --ease: cubic-bezier(.2, .7, .2, 1);
-    --r: 6px;
+    --r: 14px;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--navy); }
   body {
     margin: 0;
-    background: var(--ground);
     color: var(--ink);
     font: 400 16px/1.5 "Lexend", system-ui, sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: var(--navy);
+    /* fixed-size glows, kept away from the edges so the frame's sides stay plain navy */
+    background-image:
+      radial-gradient(circle 420px at 78% 260px, rgba(193, 166, 106, .42), rgba(193, 166, 106, 0) 70%),
+      radial-gradient(circle 460px at 22% 640px, rgba(85, 132, 138, .55), rgba(85, 132, 138, 0) 70%),
+      radial-gradient(circle 380px at 55% 900px, rgba(216, 199, 162, .22), rgba(216, 199, 162, 0) 70%),
+      radial-gradient(circle 520px at 50% 480px, rgba(15, 61, 86, .9), rgba(15, 61, 86, 0) 75%);
+    background-repeat: no-repeat;
   }
 
-  /* Top bar */
-  .bar {
-    background: var(--navy);
-    color: #fff;
-    position: relative;
-    overflow: hidden;
-  }
+  /* Heading */
   .bar-in {
     max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
-    padding: 44px 32px 112px;
+    padding: 40px 32px 0;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    position: relative;
-    z-index: 1;
   }
-  .bar h1 {
-    margin: 0 0 8px;
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 1.15;
-    letter-spacing: -.01em;
-  }
+  .bar h1 { margin: 0 0 6px; font-weight: 500; font-size: 36px; line-height: 1.15; letter-spacing: -.01em; }
   .bar .sub { margin: 0; color: var(--gold-3); font-size: 17px; font-weight: 300; }
-  .bar time { color: #B9C7CF; font-size: 14px; font-weight: 300; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  /* faint contour lines, like a pit plan, behind the heading */
-  .bar svg.contours { position: absolute; right: -40px; top: -30px; width: 720px; height: auto; opacity: .09; stroke: var(--gold-3); fill: none; stroke-width: 1.2; }
-  /* the logo's strata, laid along the bottom edge of the bar */
-  .strata { position: absolute; inset: auto 0 0 0; height: 6px; display: flex; }
-  .strata i { flex: 1; }
-  .strata i:nth-child(1) { background: var(--gold); flex: 5; }
-  .strata i:nth-child(2) { background: var(--gold-2); flex: 3; }
-  .strata i:nth-child(3) { background: var(--gold-3); flex: 2; }
+  .bar time { color: var(--ink-2); font-size: 14px; font-weight: 300; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rule-wrap { max-width: 1200px; width: 100%; margin: 24px auto 0; padding: 0 32px; }
+  .rule {
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold) 0 50%, var(--gold-2) 50% 80%, var(--gold-3) 80%);
+    opacity: .85;
+  }
 
   /* Grid */
   main {
@@ -80,10 +77,7 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 32px 48px;
-    margin-top: -72px;
-    position: relative;
-    z-index: 2;
+    padding: 32px 32px 40px;
   }
   .grid {
     display: grid;
@@ -93,7 +87,15 @@
       "ert visit hs"
       "mobc logo hyg"
       "smob fuel doc";
-    gap: 24px;
+    gap: 20px;
+  }
+
+  .glass, .tile, .plate {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--edge);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 40px -24px rgba(0, 0, 0, .55);
   }
 
   .tile {
@@ -103,54 +105,52 @@
     grid-template-rows: auto 1fr auto;
     align-content: start;
     column-gap: 16px;
-    padding: 24px 52px 28px 24px;
-    min-height: 156px;
+    padding: 24px 52px 26px 24px;
+    min-height: 150px;
     min-width: 0;
-    box-shadow: 0 1px 2px rgba(8, 48, 69, .06);
-    background: var(--surface);
-    border: 1px solid var(--line);
     border-radius: var(--r);
     color: inherit;
     text-decoration: none;
     overflow: hidden;
-    transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+    transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
   }
   .tile::after {
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 4px;
+    height: 3px;
     background: linear-gradient(90deg, var(--gold) 0 50%, var(--gold-2) 50% 80%, var(--gold-3) 80%);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform .35s var(--ease);
   }
-  .tile:hover { border-color: var(--navy); box-shadow: 0 10px 28px -16px rgba(8, 48, 69, .45); transform: translateY(-2px); }
+  .tile:hover { background: var(--glass-hi); border-color: var(--edge-hi); transform: translateY(-2px); }
   .tile:hover::after { transform: scaleX(1); }
   .tile:active { transform: translateY(0); }
-  .tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .tile:focus-visible { outline: 3px solid var(--gold-3); outline-offset: 3px; }
 
   .ico {
     grid-row: 1 / span 3;
     width: 44px; height: 44px;
-    border-radius: var(--r);
-    background: #E9EEF1;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .12);
     display: grid; place-items: center;
-    color: var(--navy);
-    transition: background .2s var(--ease), color .2s var(--ease);
+    color: var(--gold-3);
+    transition: background .25s var(--ease), color .25s var(--ease);
   }
-  .tile:hover .ico { background: var(--navy); color: var(--gold-3); }
+  .tile:hover .ico { background: var(--gold-3); color: var(--navy); }
   .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-  .tile h2 { margin: 2px 0 6px; font-size: 19px; line-height: 1.25; font-weight: 500; }
+  .tile h2 { margin: 2px 0 6px; font-size: 19px; line-height: 1.25; font-weight: 500; color: var(--ink); }
   .tile p { margin: 0; color: var(--ink-2); font-size: 15px; font-weight: 300; line-height: 1.45; max-width: 34ch; }
-  .meta { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2); }
-  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 4px; background: #F4EEDF; color: #6E5A26; font-weight: 400; }
+  .meta { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 6px; background: rgba(216, 199, 162, .16); border: 1px solid rgba(216, 199, 162, .35); color: var(--gold-3); font-weight: 400; }
   .tag svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .go { position: absolute; top: 22px; right: 20px; width: 18px; height: 18px; color: #A9B7BF; transition: color .2s var(--ease), transform .2s var(--ease); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .tile:hover .go { color: var(--navy); transform: translate(2px, -2px); }
+  .go { position: absolute; top: 22px; right: 20px; width: 18px; height: 18px; color: rgba(255, 255, 255, .45); transition: color .2s var(--ease), transform .2s var(--ease); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile:hover .go { color: var(--gold-3); transform: translate(2px, -2px); }
 
-  /* Centre plate: the NMG mark */
+  /* Centre plate: the NMG mark on brighter glass */
   .plate {
     grid-area: logo;
     position: relative;
@@ -161,14 +161,17 @@
     gap: 14px;
     padding: 22px 28px 26px;
     text-align: center;
-    background: var(--navy);
     border-radius: var(--r);
     overflow: hidden;
-    box-shadow: 0 18px 40px -24px rgba(8, 48, 69, .7);
+    background: rgba(255, 255, 255, .06);
+    border-color: rgba(216, 199, 162, .4);
   }
   .plate img { width: 100%; max-width: 230px; height: auto; position: relative; }
-  .plate p { margin: 0; font-size: 14px; font-weight: 300; color: #B9C7CF; position: relative; }
-  .plate .strata { height: 5px; }
+  .plate p { margin: 0; font-size: 14px; font-weight: 300; color: var(--ink-2); position: relative; }
+  .strata { position: absolute; inset: auto 0 0 0; height: 4px; display: flex; }
+  .strata i:nth-child(1) { background: var(--gold); flex: 5; }
+  .strata i:nth-child(2) { background: var(--gold-2); flex: 3; }
+  .strata i:nth-child(3) { background: var(--gold-3); flex: 2; }
 
   footer {
     max-width: 1200px;
@@ -184,6 +187,14 @@
     flex-wrap: wrap;
   }
 
+  /* Browsers without backdrop blur get a solid tile instead */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .tile, .plate { background: #164A63; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .tile, .plate { background: #164A63; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
   /* One orchestrated entrance: tiles settle around the mark */
   @media (prefers-reduced-motion: no-preference) {
     .plate { animation: rise .6s var(--ease) both; }
@@ -197,9 +208,10 @@
 
   /* Tablet: mark on top, two columns */
   @media (max-width: 960px) {
-    .bar-in { padding: 36px 24px 96px; }
+    .bar-in { padding: 32px 24px 0; }
     .bar h1 { font-size: 30px; }
-    main { padding: 0 24px 40px; margin-top: -56px; }
+    .rule-wrap { margin-top: 20px; padding: 0 24px; }
+    main { padding: 24px 24px 40px; }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto repeat(4, 1fr);
@@ -218,12 +230,12 @@
 
   /* Phone: compact rows for one-handed use on site */
   @media (max-width: 640px) {
-    .bar-in { padding: 24px 16px 72px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .bar-in { padding: 24px 16px 0; flex-direction: column; align-items: flex-start; gap: 10px; }
     .bar h1 { font-size: 24px; margin-bottom: 4px; }
     .bar .sub { font-size: 15px; }
     .bar time { font-size: 13px; }
-    .bar svg.contours { width: 480px; right: -160px; }
-    main { padding: 0 16px 32px; margin-top: -48px; }
+    .rule-wrap { margin-top: 18px; padding: 0 16px; }
+    main { padding: 18px 16px 32px; }
     .grid {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto repeat(8, 1fr);
@@ -246,15 +258,6 @@
 <body>
 
 <header class="bar">
-  <svg class="contours" viewBox="0 0 720 360" aria-hidden="true">
-    <path d="M60 300c40-90 150-150 290-160s250 40 310 120"/>
-    <path d="M110 300c40-70 130-115 245-122s205 32 255 96"/>
-    <path d="M160 300c35-52 110-84 200-88s160 24 200 72"/>
-    <path d="M210 300c30-36 85-58 150-60s118 16 150 50"/>
-    <path d="M262 300c22-22 58-36 100-37s76 10 98 30"/>
-    <path d="M10 300C60 180 200 96 360 86s300 60 350 170"/>
-    <path d="M-40 300C20 150 190 44 365 34s340 80 400 200"/>
-  </svg>
   <div class="bar-in">
     <div>
       <h1>Garden Gully Operations</h1>
@@ -262,7 +265,7 @@
     </div>
     <time id="today"></time>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rule-wrap" aria-hidden="true"><div class="rule"></div></div>
 </header>
 
 <main>

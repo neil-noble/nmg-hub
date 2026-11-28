@@ -10,7 +10,7 @@ site: docs/index.html (static, no build step) + site/assets/
 design:
   palette_from_logo: {navy: "#083045", gold: "#B19045", gold_2: "#C1A66A", gold_3: "#D8C7A2"}
   font: Lexend (Google Fonts) 300/400/500/600
-  layout: navy header band (contour lines) with grid overlapping it; centre plate = navy panel + reversed logo + gold strata bar
+  layout: 2026-11-28 v2 (Neil): whole page on a navy stage, NO light grey, NO contour lines; frosted-glass tiles (rgba white .09 + backdrop blur 18px) over fixed-px gold/sea-glass glows kept off the edges so frame sides are plain #083045; gold->sand rule under heading; centre plate = glass + reversed logo + strata bar
   responsive: 3 cols >960px (so the 980px Wix phone frame keeps the 3x3); 2 cols + logo row on top <=960; single column <=640
   links: target=_blank rel=noopener (works inside a Wix iframe too)
 assets:
@@ -35,5 +35,5 @@ hosting:
   repo: neil-noble/nmg-hub (PUBLIC; Pages from master:/docs; .claude/.claude-flow/.agents untracked via .gitignore)
   pages_url: https://neil-noble.github.io/nmg-hub/
   verified_2026-11-28: live md5 == local docs/index.html; screenshot at 980px = 3x3 grid, ~1090px tall
-  wix_page: https://www.emergencyservicesaustralia.com.au/nmghub  # Neil adds by hand: Embed a site -> pages_url, full width, height ~1100
+  wix_page: https://www.emergencyservicesaustralia.com.au/nmghub  # Neil embedded 2026-11-28 via Embed HTML > Website Address ('Embed a site' not offered); classic Editor can't stretch it: set Wix page background #083045 so the 980px frame blends edge to edge; height ~1100
   wix_cache: structural changes may need re-save of embed URL + republish (see NMG Fuel memory)
