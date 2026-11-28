@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Layout: everything sits on one navy stage; tiles are frosted glass over soft gold and sea-glass glows,
-     in the logo's 3x3 arrangement. Edges of the page stay pure navy so the Wix page around the frame matches. */
+  /* Layout: everything sits on one flat navy stage (no glows, per Neil 2026-11-28); tiles are translucent
+     glass panels in the logo's 3x3 arrangement. Plain navy edges match the Wix page around the frame. */
   :root {
     --navy: #083045;
     --gold: #B19045;
@@ -40,11 +40,6 @@
     display: flex;
     flex-direction: column;
     background-color: var(--navy);
-    /* fixed-size glows, kept away from the edges so the frame's sides stay plain navy */
-    background-image:
-      radial-gradient(circle 460px at 22% 640px, rgba(85, 132, 138, .55), rgba(85, 132, 138, 0) 70%),
-      radial-gradient(circle 520px at 50% 480px, rgba(15, 61, 86, .9), rgba(15, 61, 86, 0) 75%);
-    background-repeat: no-repeat;
   }
 
   /* Heading */
