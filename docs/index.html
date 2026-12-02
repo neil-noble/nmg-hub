@@ -75,11 +75,12 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
     grid-template-areas:
       "ert visit hs"
       "mobc logo hyg"
-      "smob fuel doc";
+      "smob fuel doc"
+      ". msms .";
     gap: 20px;
   }
 
@@ -207,13 +208,14 @@
     main { padding: 24px 24px 40px; }
     .grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto repeat(4, 1fr);
+      grid-template-rows: auto repeat(5, 1fr);
       grid-template-areas:
         "logo logo"
         "ert visit"
         "hs mobc"
         "hyg smob"
-        "fuel doc";
+        "fuel doc"
+        "msms msms";
       gap: 16px;
     }
     .plate { flex-direction: row; gap: 28px; padding: 24px 28px 28px; }
@@ -231,8 +233,8 @@
     main { padding: 18px 16px 32px; }
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto repeat(8, 1fr);
-      grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "hyg" "smob" "fuel" "doc";
+      grid-template-rows: auto repeat(9, 1fr);
+      grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "hyg" "smob" "fuel" "doc" "msms";
       gap: 10px;
     }
     .plate { flex-direction: column; gap: 10px; padding: 20px 16px 24px; }
@@ -323,6 +325,16 @@
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10l-5-5Z"/><path d="M14 3.5v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span>
       <h2>Document Control Interface</h2>
       <p>Controlled documents, their current revisions and review dates.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:msms;--i:8" href="https://www.emergencyservicesaustralia.com.au/nmgmsms" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="m8 8.5 1.3 1.3L11.5 7.5M13.5 8.5h3"/><path d="m8 13.5 1.3 1.3 2.2-2.3M13.5 13.5h3"/><path d="M8 18h8.5"/></svg></span>
+      <h2>MSMS Compliance Tracker</h2>
+      <p>Actions closing the MSMS self-assessment gaps, with progress against plan.</p>
       <div class="meta">
         <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
       </div>
