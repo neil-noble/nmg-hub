@@ -31,8 +31,7 @@ tiles:  # grid position: url (all 200 on 2026-11-28)
 verified_2026-11-28: headless Edge screenshots at 1440 / 900 / 390 (390 via iframe wrapper; Edge headless won't size a window that narrow)
 open:
   - Neil to review look + tile descriptions
-  - 2026-12-02 MSMS tile added: Wix /nmghub embed frame is ~973px tall but page is now 1172px (wide) / 1442px (980px phone frame) -> scrolls inside frame; Neil to raise embed height to ~1450 in Wix editor, then re-verify
-  - 2026-12-05 PHMP tile added: page 1448px at 980 wide (same row count as MSMS change), so ~1450 embed height still covers it
+  - 'DONE 2026-12-05: Neil raised the Wix /nmghub embed to 1698 high; verified no inner scroll, all 10 tiles + footer visible'
   - verify /nmghub once Neil has added it (inside the embed, links open new tabs)
   - Site Mobilisation tile points at a test site; label it or hold until go-live?
 hosting:
@@ -41,3 +40,4 @@ hosting:
   verified_2026-11-28: live md5 == local docs/index.html; screenshot at 980px = 3x3 grid, ~1090px tall
   wix_page: https://www.emergencyservicesaustralia.com.au/nmghub  # Neil embedded 2026-11-28 via Embed HTML > Website Address ('Embed a site' not offered); classic Editor can't stretch it: set Wix page background #083045 so the 980px frame blends edge to edge; height ~1100
   wix_cache: structural changes may need re-save of embed URL + republish (see NMG Fuel memory)
+verified_2026-12-05_wix: '/nmghub embed frame 2144x1698 (stretched); hub content fits (scrollHeight == innerHeight); PHMP tile present; console errors all Wix-side; Wix /nmgphmp still 404 so the tile links to the Pages URL'
