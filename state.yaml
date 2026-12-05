@@ -27,7 +27,7 @@ tiles:  # grid position: url (all 200 on 2026-11-28)
   fuel (bottom-centre): https://www.emergencyservicesaustralia.com.au/nmgcpofuel
   doc (bottom-right): https://www.emergencyservicesaustralia.com.au/nmgdocumentcontrol   # tagged "Team password"
   msms (row 4, centre col; full-width row at <=960; last at <=640): https://www.emergencyservicesaustralia.com.au/nmgmsms   # MSMS Compliance Tracker, "Team password"; added 2026-12-02 (commit 0b9310c)
-  phmp (row 4, right col; paired with msms at <=960; last at <=640): https://neil-noble.github.io/nmg-phmp-tracker/   # PHMP Compliance Tracker, "Team password"; added 2026-12-05 (commit 2ff4967); points at Pages URL because Wix /nmgphmp not created yet -> switch to the Wix URL once Neil creates it
+  phmp (row 4, right col; paired with msms at <=960; last at <=640): https://www.emergencyservicesaustralia.com.au/nmgphmp   # PHMP Compliance Tracker, "Team password"; added 2026-12-05; switched from the Pages URL to Wix /nmgphmp 2026-12-05
 verified_2026-11-28: headless Edge screenshots at 1440 / 900 / 390 (390 via iframe wrapper; Edge headless won't size a window that narrow)
 open:
   - Neil to review look + tile descriptions
