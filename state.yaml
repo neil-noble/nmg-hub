@@ -29,6 +29,14 @@ tiles:  # grid position: url (all 200 on 2026-11-28)
   msms (row 4, centre col; full-width row at <=960; last at <=640): https://www.emergencyservicesaustralia.com.au/nmgmsms   # MSMS Compliance Tracker, "Team password"; added 2026-12-02 (commit 0b9310c)
   safety (row 4, left col - the previously empty cell; full-width last row at <=960; after doc at <=640): https://www.emergencyservicesaustralia.com.au/nmgsafety   # Safety Events Dashboard (Wix page title 'NMG GG | Safety Events Dashboard'); added 2026-12-15 at Neil request; no password tag
   phmp (row 4, right col; paired with msms at <=960; last at <=640): https://www.emergencyservicesaustralia.com.au/nmgphmp   # PHMP Compliance Tracker, "Team password"; added 2026-12-05; switched from the Pages URL to Wix /nmgphmp 2026-12-05
+tiles_2026_12_15_mobn: >
+  (Neil) new tile 'Mobilisation Compliance Dashboard NMG Staff Only' directly below mobc (grid-area mobn), Team password tag,
+  links to https://neil-noble.github.io/nmg-mobs-site/nmg/ until a Wix page exists (swap the href then). Grid now 5 rows:
+  "ert visit hs" / "mobc logo hyg" / "mobn fuel doc" / "smob msms phmp" / ". safety ." (smob moved down; safety to row-5 centre).
+  <=960: logo / ert visit / mobc mobn / hs hyg / smob fuel / doc safety / msms phmp. <=640: mobn after mobc. Commit c61c9f0.
+  FIT: at 2144x1698 (desktop Wix frame) fits exactly; at 980 (phone frame) page = 1750px > 1698 -> Neil asked to raise the
+  /nmghub embed height to ~1800. Playwright quirk 2026-12-15: cross-origin Wix frames report innerWidth 2x the frame width
+  (seen on /nmgmobs too) - measure the hub directly at the frame size, not via the Wix frame.
 verified_2026-11-28: headless Edge screenshots at 1440 / 900 / 390 (390 via iframe wrapper; Edge headless won't size a window that narrow)
 open:
   - Neil to review look + tile descriptions
