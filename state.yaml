@@ -31,7 +31,7 @@ tiles:  # grid position: url (all 200 on 2026-11-28)
   phmp (row 4, right col; paired with msms at <=960; last at <=640): https://www.emergencyservicesaustralia.com.au/nmgphmp   # PHMP Compliance Tracker, "Team password"; added 2026-12-05; switched from the Pages URL to Wix /nmgphmp 2026-12-05
 tiles_2026_12_15_mobn: >
   (Neil) new tile 'Mobilisation Compliance Dashboard NMG Staff Only' directly below mobc (grid-area mobn), Team password tag,
-  links to https://neil-noble.github.io/nmg-mobs-site/nmg/ until a Wix page exists (swap the href then). Grid now 5 rows:
+  links to Wix https://www.emergencyservicesaustralia.com.au/nmgmobcompliance (page created by Neil 2026-12-15; embeds nmg-mobs-site/nmg/, frame 1425x4764). Grid now 5 rows:
   "ert visit hs" / "mobc logo hyg" / "mobn fuel doc" / "smob msms phmp" / ". safety ." (smob moved down; safety to row-5 centre).
   <=960: logo / ert visit / mobc mobn / hs hyg / smob fuel / doc safety / msms phmp. <=640: mobn after mobc. Commit c61c9f0.
   FIT: at 2144x1698 (desktop Wix frame) fits exactly; at 980 (phone frame) page = 1750px > 1698 -> Neil asked to raise the
