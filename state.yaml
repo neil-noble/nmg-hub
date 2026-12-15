@@ -42,3 +42,4 @@ hosting:
   wix_page: https://www.emergencyservicesaustralia.com.au/nmghub  # Neil embedded 2026-11-28 via Embed HTML > Website Address ('Embed a site' not offered); classic Editor can't stretch it: set Wix page background #083045 so the 980px frame blends edge to edge; height ~1100
   wix_cache: structural changes may need re-save of embed URL + republish (see NMG Fuel memory)
 verified_2026-12-05_wix: '/nmghub embed frame 2144x1698 (stretched); hub content fits (scrollHeight == innerHeight); PHMP tile present; console errors all Wix-side; Wix /nmgphmp still 404 so the tile links to the Pages URL'
+verified_2026-12-15_safety_tile: 'commit 491f8df; Pages built 05:43Z; live page has /nmgsafety link; inside Wix /nmghub frame (2144x1698) 11 tiles, scrollHeight == innerHeight (no inner scroll), Safety tile row 4 left; 0 console errors'
