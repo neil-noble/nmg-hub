@@ -75,12 +75,13 @@
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
     grid-template-areas:
       "ert visit hs"
       "mobc logo hyg"
-      "smob fuel doc"
-      "safety msms phmp";
+      "mobn fuel doc"
+      "smob msms phmp"
+      ". safety .";
     gap: 20px;
   }
 
@@ -212,11 +213,11 @@
       grid-template-areas:
         "logo logo"
         "ert visit"
-        "hs mobc"
-        "hyg smob"
-        "fuel doc"
-        "msms phmp"
-        "safety safety";
+        "mobc mobn"
+        "hs hyg"
+        "smob fuel"
+        "doc safety"
+        "msms phmp";
       gap: 16px;
     }
     .plate { flex-direction: row; gap: 28px; padding: 24px 28px 28px; }
@@ -234,8 +235,8 @@
     main { padding: 18px 16px 32px; }
     .grid {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto repeat(11, 1fr);
-      grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "hyg" "smob" "fuel" "doc" "safety" "msms" "phmp";
+      grid-template-rows: auto repeat(12, 1fr);
+      grid-template-areas: "logo" "ert" "visit" "hs" "mobc" "mobn" "hyg" "smob" "fuel" "doc" "safety" "msms" "phmp";
       gap: 10px;
     }
     .plate { flex-direction: column; gap: 10px; padding: 20px 16px 24px; }
@@ -298,6 +299,16 @@
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg></span>
       <h2>Mobilisation Compliance Dashboard</h2>
       <p>Workers booked to travel and the clearances they still need.</p>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+
+    <a class="tile" style="grid-area:mobn;--i:4" href="https://neil-noble.github.io/nmg-mobs-site/nmg/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><circle cx="12" cy="11" r="2.4"/><path d="M8.2 17.5c.6-2 2-3.1 3.8-3.1s3.2 1.1 3.8 3.1"/></svg></span>
+      <h2>Mobilisation Compliance Dashboard NMG Staff Only</h2>
+      <p>NMG employees and the clearances they still need.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
       <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
 
