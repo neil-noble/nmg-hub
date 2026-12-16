@@ -51,3 +51,6 @@ hosting:
   wix_cache: structural changes may need re-save of embed URL + republish (see NMG Fuel memory)
 verified_2026-12-05_wix: '/nmghub embed frame 2144x1698 (stretched); hub content fits (scrollHeight == innerHeight); PHMP tile present; console errors all Wix-side; Wix /nmgphmp still 404 so the tile links to the Pages URL'
 verified_2026-12-15_safety_tile: 'commit 491f8df; Pages built 05:43Z; live page has /nmgsafety link; inside Wix /nmghub frame (2144x1698) 11 tiles, scrollHeight == innerHeight (no inner scroll), Safety tile row 4 left; 0 console errors'
+tile_rename_2026_12_16: >
+  (Neil) Mobilisation Compliance tile (/nmgmobs) h2 now 'Mobilisation Compliance Dashboard Contracting Partners Only'
+  (commit 4984f2b). Live checked: 1424px tall at 1280 wide, 1750px at the 980 phone frame (fits ~1800).
