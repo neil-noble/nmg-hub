@@ -54,3 +54,8 @@ verified_2026-12-15_safety_tile: 'commit 491f8df; Pages built 05:43Z; live page 
 tile_rename_2026_12_16: >
   (Neil) Mobilisation Compliance tile (/nmgmobs) h2 now 'Mobilisation Compliance Dashboard Contracting Partners Only'
   (commit 4984f2b). Live checked: 1424px tall at 1280 wide, 1750px at the 980 phone frame (fits ~1800).
+team_password_tags_2026_12_18: >
+  (Neil) Team password tag added to hs, mobc (Contracting Partners) and hyg tiles - those pages were locked with the team
+  password the same day; 7 tagged tiles now (Safety Events untagged: Mark Shanhun's own Worker password, not the team one).
+  New @media 961-1240px tightens tiles (padding 20/22, h2 17px, p 14px, meta 10px) so the 980 phone frame = 1727px (was 1750).
+  Verified inside Wix /nmghub: 7 tags, frame 1698 = page 1698 at desktop, no hub console errors.
