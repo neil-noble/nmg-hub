@@ -59,3 +59,9 @@ team_password_tags_2026_12_18: >
   password the same day; 7 tagged tiles now (Safety Events untagged: Mark Shanhun's own Worker password, not the team one).
   New @media 961-1240px tightens tiles (padding 20/22, h2 17px, p 14px, meta 10px) so the 980 phone frame = 1727px (was 1750).
   Verified inside Wix /nmghub: 7 tags, frame 1698 = page 1698 at desktop, no hub console errors.
+cpg_tile_2026_12_18: >
+  (Neil) tile 'Clinical Practice Guidelines' (grid-area cpg, Medic password tag - NOT the team password) for the Healthwatch
+  Clinics CPG site (C:\claude\Healthwatch Clinics). Row 5 left: "cpg safety ."; <=960 full-width last row "cpg cpg"; <=640 last.
+  Links to https://neil-noble.github.io/hwc-cpg/ until Neil creates the Wix page (suggested /nmgcpocpg) - then switch href.
+  Commit 30c02eb; Pages built 08:38Z; verified inside Wix /nmghub frame 2144x1698: 13 tiles, scrollHeight == innerHeight, 0 console errors.
+  980 phone frame still 1727px (unchanged).
