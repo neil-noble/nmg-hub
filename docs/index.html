@@ -202,6 +202,14 @@
   }
 
   /* Tablet: mark on top, two columns */
+  /* The 980px Wix phone frame keeps 3 columns: tighten the tiles so the rows (sized by the tallest,
+     Contracting Partners with its Team password tag) still fit the embed (2026-12-18). */
+  @media (min-width: 961px) and (max-width: 1240px) {
+    .tile { padding-top: 20px; padding-bottom: 22px; }
+    .tile h2 { font-size: 17px; }
+    .tile p { font-size: 14px; }
+    .meta { margin-top: 10px; }
+  }
   @media (max-width: 960px) {
     .bar-in { padding: 32px 24px 0; }
     .bar h1 { font-size: 30px; }
@@ -292,6 +300,9 @@
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 17.5h17"/><path d="M5 17.5V15a7 7 0 0 1 14 0v2.5"/><path d="M10 8.3V6h4v2.3"/><path d="M12 8v4"/></svg></span>
       <h2>Health &amp; Safety Dashboard</h2>
       <p>Incidents, injury frequency rates and exposure hours.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
       <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
 
@@ -299,6 +310,9 @@
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg></span>
       <h2>Mobilisation Compliance Dashboard Contracting Partners Only</h2>
       <p>Workers booked to travel and the clearances they still need.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
       <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
 
@@ -316,6 +330,9 @@
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M3.5 9h11a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3.5 13h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3.5 17h7"/></svg></span>
       <h2>Hygiene Planner</h2>
       <p>The occupational hygiene monitoring schedule. Tick off samples as they're done.</p>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Team password</span>
+      </div>
       <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
 
