@@ -65,3 +65,8 @@ cpg_tile_2026_12_18: >
   Links to https://neil-noble.github.io/hwc-cpg/ until Neil creates the Wix page (suggested /nmgcpocpg) - then switch href.
   Commit 30c02eb; Pages built 08:38Z; verified inside Wix /nmghub frame 2144x1698: 13 tiles, scrollHeight == innerHeight, 0 console errors.
   980 phone frame still 1727px (unchanged).
+pccm_tile_2026_12_19: >
+  (Neil) CPG tile href switched from the Pages URL to Wix https://www.emergencyservicesaustralia.com.au/hwccpg, and a new tile
+  'Primary Clinical Care Manual' (grid-area pccm, Medic password tag) -> Wix /rfdspccm. Row 5 now "cpg safety pccm";
+  <=960 "cpg pccm"; <=640 last. Commit d26300a. Verified inside Wix /nmghub (2144 wide): 14 tiles, scrollHeight == 1698 frame,
+  PCCM tile opens /rfdspccm in a new tab. 980 phone frame still 1727px.
